@@ -1,0 +1,13 @@
+{
+  "name": "nearme",
+  "version": "1.0.0",
+  "description": "NearMe Social Application",
+  "engines": {
+    "node": ">=18.x"
+  },
+  "scripts": {
+    "start": "cd backend && node src/index.js",
+    "build": "cd frontend && npm install && npm run build",
+    "heroku-postbuild": "cd backend && npm install && cd ../frontend && npm install && npm run build"
+  }
+}
