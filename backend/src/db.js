@@ -1,7 +1,7 @@
 import dotenv from 'dotenv';
 dotenv.config();
 
-const isProduction = process.env.DATABASE_URL ? true : false;
+const isProduction = !!process.env.DATABASE_URL;
 
 let pool;
 let sqliteDb;
@@ -14,8 +14,13 @@ if (isProduction) {
     ssl: { rejectUnauthorized: false }
   });
 } else {
-  const Database = (await import('better-sqlite3')).default;
-  sqliteDb = new Database('newsfeed.db');
+  try {
+    const Database = (await import('better-sqlite3')).default;
+    sqliteDb = new Database('newsfeed.db');
+  } catch (err) {
+    console.error('SQLite not available. Set DATABASE_URL for PostgreSQL in production.');
+    process.exit(1);
+  }
 }
 
 // Unified database interface
